@@ -1,0 +1,56 @@
+[
+{
+  "directory": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default",
+  "command": "/Applications/microchip/xc16/v2.10/bin/xc16-gcc -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_ICD4=1 -I/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/cmake/robot_boyer_bruno/default/../../.. -x c -g -mcpu=33EP512MU814 -O0 -msmart-io=1 -Wall -msfr-warn=off -mdfp=/Users/mathias/.mchp_packs/Microchip/dsPIC33E-GM-GP-MC-GU-MU_DFP/1.6.297/xc16 -o CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/ADC.c.o -c /Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/ADC.c",
+  "file": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/ADC.c",
+  "output": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default/CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/ADC.c.o"
+},
+{
+  "directory": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default",
+  "command": "/Applications/microchip/xc16/v2.10/bin/xc16-gcc -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_ICD4=1 -I/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/cmake/robot_boyer_bruno/default/../../.. -x c -g -mcpu=33EP512MU814 -O0 -msmart-io=1 -Wall -msfr-warn=off -mdfp=/Users/mathias/.mchp_packs/Microchip/dsPIC33E-GM-GP-MC-GU-MU_DFP/1.6.297/xc16 -o CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/ChipConfig.c.o -c /Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/ChipConfig.c",
+  "file": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/ChipConfig.c",
+  "output": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default/CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/ChipConfig.c.o"
+},
+{
+  "directory": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default",
+  "command": "/Applications/microchip/xc16/v2.10/bin/xc16-gcc -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_ICD4=1 -I/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/cmake/robot_boyer_bruno/default/../../.. -x c -g -mcpu=33EP512MU814 -O0 -msmart-io=1 -Wall -msfr-warn=off -mdfp=/Users/mathias/.mchp_packs/Microchip/dsPIC33E-GM-GP-MC-GU-MU_DFP/1.6.297/xc16 -o CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/IO.c.o -c /Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/IO.c",
+  "file": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/IO.c",
+  "output": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default/CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/IO.c.o"
+},
+{
+  "directory": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default",
+  "command": "/Applications/microchip/xc16/v2.10/bin/xc16-gcc -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_ICD4=1 -I/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/cmake/robot_boyer_bruno/default/../../.. -x c -g -mcpu=33EP512MU814 -O0 -msmart-io=1 -Wall -msfr-warn=off -mdfp=/Users/mathias/.mchp_packs/Microchip/dsPIC33E-GM-GP-MC-GU-MU_DFP/1.6.297/xc16 -o CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/PWM.c.o -c /Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/PWM.c",
+  "file": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/PWM.c",
+  "output": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default/CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/PWM.c.o"
+},
+{
+  "directory": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default",
+  "command": "/Applications/microchip/xc16/v2.10/bin/xc16-gcc -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_ICD4=1 -I/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/cmake/robot_boyer_bruno/default/../../.. -x c -g -mcpu=33EP512MU814 -O0 -msmart-io=1 -Wall -msfr-warn=off -mdfp=/Users/mathias/.mchp_packs/Microchip/dsPIC33E-GM-GP-MC-GU-MU_DFP/1.6.297/xc16 -o CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/Robot.c.o -c /Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/Robot.c",
+  "file": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/Robot.c",
+  "output": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default/CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/Robot.c.o"
+},
+{
+  "directory": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default",
+  "command": "/Applications/microchip/xc16/v2.10/bin/xc16-gcc -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_ICD4=1 -I/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/cmake/robot_boyer_bruno/default/../../.. -x c -g -mcpu=33EP512MU814 -O0 -msmart-io=1 -Wall -msfr-warn=off -mdfp=/Users/mathias/.mchp_packs/Microchip/dsPIC33E-GM-GP-MC-GU-MU_DFP/1.6.297/xc16 -o CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/Toolbox.c.o -c /Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/Toolbox.c",
+  "file": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/Toolbox.c",
+  "output": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default/CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/Toolbox.c.o"
+},
+{
+  "directory": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default",
+  "command": "/Applications/microchip/xc16/v2.10/bin/xc16-gcc -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_ICD4=1 -I/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/cmake/robot_boyer_bruno/default/../../.. -x c -g -mcpu=33EP512MU814 -O0 -msmart-io=1 -Wall -msfr-warn=off -mdfp=/Users/mathias/.mchp_packs/Microchip/dsPIC33E-GM-GP-MC-GU-MU_DFP/1.6.297/xc16 -o CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/UART.c.o -c /Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/UART.c",
+  "file": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/UART.c",
+  "output": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default/CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/UART.c.o"
+},
+{
+  "directory": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default",
+  "command": "/Applications/microchip/xc16/v2.10/bin/xc16-gcc -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_ICD4=1 -I/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/cmake/robot_boyer_bruno/default/../../.. -x c -g -mcpu=33EP512MU814 -O0 -msmart-io=1 -Wall -msfr-warn=off -mdfp=/Users/mathias/.mchp_packs/Microchip/dsPIC33E-GM-GP-MC-GU-MU_DFP/1.6.297/xc16 -o CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/main.c.o -c /Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/main.c",
+  "file": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/main.c",
+  "output": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default/CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/main.c.o"
+},
+{
+  "directory": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default",
+  "command": "/Applications/microchip/xc16/v2.10/bin/xc16-gcc -DXPRJ_default=default -D__DEBUG -D__MPLAB_DEBUGGER_ICD4=1 -I/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/cmake/robot_boyer_bruno/default/../../.. -x c -g -mcpu=33EP512MU814 -O0 -msmart-io=1 -Wall -msfr-warn=off -mdfp=/Users/mathias/.mchp_packs/Microchip/dsPIC33E-GM-GP-MC-GU-MU_DFP/1.6.297/xc16 -o CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/timer.c.o -c /Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/timer.c",
+  "file": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/timer.c",
+  "output": "/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/_build/robot_boyer_bruno/default/CMakeFiles/robot_boyer_bruno_default_default_XC_DSC_compile.dir/Users/mathias/Documents/GitHub/IUT_Bruno_Mathias_Boyer_Tom/embedded/robot_boyer_bruno.X/timer.c.o"
+}
+]
