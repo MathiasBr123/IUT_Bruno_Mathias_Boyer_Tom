@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <xc.h>
+#include <libpic30.h>
 #include "main.h"
 #include "ChipConfig.h"
 #include "IO.h"
@@ -10,6 +11,7 @@
 #include "Robot.h"
 #include <math.h>
 #include "Toolbox.h"
+#include "uart.h"
 
 unsigned char stateRobot;
 unsigned int val;
@@ -28,6 +30,7 @@ int main(void) {
     InitTimer4();
     InitPWM();
     InitADC1();
+    InitUART();
 
     //Inisialition des moteur a 0 % de le vitesse maximal.
 
@@ -53,6 +56,8 @@ int main(void) {
 
     while (1) {
         
+        SendMessageDirect((unsigned char*) "Bonjour", 7);
+        __delay32(40000000);
         
         if(SW1){
             stateMode = 1;
@@ -276,41 +281,41 @@ void SetNextRobotStateInAutomaticMode() {
 
 #define NB_SENSOR 5
 
-float *sensorAdresse[NB_SENSOR] = {&robotState.distanceTelemetreExGauche, &robotState.distanceTelemetreGauche,
-    &robotState.distanceTelemetreCentre, &robotState.distanceTelemetreDroit, &robotState.distanceTelemetreExDroit};
+//float *sensorAdresse[NB_SENSOR] = {&robotState.distanceTelemetreExGauche, &robotState.distanceTelemetreGauche,
+//    &robotState.distanceTelemetreCentre, &robotState.distanceTelemetreDroit, &robotState.distanceTelemetreExDroit};
 
-void VectorielMobilityLowObstacle(void) {
-    //Les 5 capteur infrarouge du robot sont espacer d'un angle de 30° chacun, 
-    //on utilise le capteur centralle comme référence (angle : 0°), les capteur de gauche
-    //on donc un angle de -30° et -60° et ce de droit on un angle +30° et +60°.
-    const float CosRad[NB_SENSOR] = {0.500, 0.8660254038, 1.000, 0.8660254038, 0.500};
-    const float SinRad[NB_SENSOR] = {-0.8660254038, -0.500, 0.000, 0.500, 0.8660254038};
-
-    float weight_sensor[NB_SENSOR];
-
-    for (uint8_t i = 0; i < NB_SENSOR; i++) {
-        weight_sensor[i] = 500 / *sensorAdresse[i];
-    }
-
-    float unitaryVector[NB_SENSOR][2];
-    float Vx = 0;
-    float Vy = 0;
-
-    for (uint8_t x = 0; x < NB_SENSOR; x++) {
-        unitaryVector[x][0] = weight_sensor[x] * CosRad[x];
-        Vx = Vx + unitaryVector[x][0];
-
-        unitaryVector[x][1] = weight_sensor[x] * SinRad[x];
-        Vy = Vy - unitaryVector[x][1];
-    }
-
-    robotState.vectorX = Vx;
-    robotState.vectorY = Vy;
-
-    robotState.targetAngle = atan2f(Vy, Vx)*(180 / PI);
-    //robotState.targetMagnitude = sqrtf((Vx*Vx) + (Vy*Vy));
-
-}
+//void VectorielMobilityLowObstacle(void) {
+//    //Les 5 capteur infrarouge du robot sont espacer d'un angle de 30° chacun, 
+//    //on utilise le capteur centralle comme référence (angle : 0°), les capteur de gauche
+//    //on donc un angle de -30° et -60° et ce de droit on un angle +30° et +60°.
+//    const float CosRad[NB_SENSOR] = {0.500, 0.8660254038, 1.000, 0.8660254038, 0.500};
+//    const float SinRad[NB_SENSOR] = {-0.8660254038, -0.500, 0.000, 0.500, 0.8660254038};
+//
+//    float weight_sensor[NB_SENSOR];
+//
+//    for (uint8_t i = 0; i < NB_SENSOR; i++) {
+//        weight_sensor[i] = 500 / *sensorAdresse[i];
+//    }
+//
+//    float unitaryVector[NB_SENSOR][2];
+//    float Vx = 0;
+//    float Vy = 0;
+//
+//    for (uint8_t x = 0; x < NB_SENSOR; x++) {
+//        unitaryVector[x][0] = weight_sensor[x] * CosRad[x];
+//        Vx = Vx + unitaryVector[x][0];
+//
+//        unitaryVector[x][1] = weight_sensor[x] * SinRad[x];
+//        Vy = Vy - unitaryVector[x][1];
+//    }
+//
+//    robotState.vectorX = Vx;
+//    robotState.vectorY = Vy;
+//
+//    robotState.targetAngle = atan2f(Vy, Vx)*(180 / PI);
+//    //robotState.targetMagnitude = sqrtf((Vx*Vx) + (Vy*Vy));
+//
+//}
 
 void OperatingMotor(void) {
 
