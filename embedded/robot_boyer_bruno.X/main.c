@@ -13,6 +13,7 @@
 #include "Toolbox.h"
 #include "uart.h"
 #include "CB_TX1.h"
+#include "CB_RX1.h"
 
 unsigned char stateRobot;
 unsigned int val;
@@ -50,36 +51,40 @@ int main(void) {
     LED_ORANGE_2 = 0;
     LED_ROUGE_2 = 0;
     LED_VERTE_2 = 0;
-    
+
     uint8_t stateMode = 0;
 
     timestamp = 0;
 
     while (1) {
+        // ----- COMUNICATION UART ------
+        for (int i = 0; i < CB_RX1_GetDataSize(); i++) {
+            unsigned char c = CB_RX1_Get();
+            SendMessage(&c, 1);
+        }
+        __delay32(1000);
+
         
-        SendMessage((unsigned char*)"Bonjour", 7);
-        __delay32(40000000);
-         
-        if(SW1){
+        if (SW1) {
             stateMode = 1;
             timestamp = 0;
         }
-        
-        if(stateMode == 0){
+
+        if (stateMode == 0) {
             PWMSetSpeedConsigne(0, MOTOR_GAUCHE);
             PWMSetSpeedConsigne(0, MOTOR_DROIT);
         }
-        
-        if(stateMode){
-            
+
+        if (stateMode) {
+
             OperatingSystemLoop();
-            
-            if(timestamp >= 60000){
+
+            if (timestamp >= 60000) {
                 stateMode = 0;
                 timestamp = 0;
             }
         }
-        
+
         if (ADCConversionFinishedFlag) {
             ADCClearConversionFinishedFlag();
 
@@ -101,10 +106,10 @@ int main(void) {
             LED_ORANGE_1 = robotState.distanceTelemetreCentre <= 30;
             LED_ROUGE_1 = robotState.distanceTelemetreDroit <= 20;
             LED_VERTE_1 = robotState.distanceTelemetreExDroit <= 20;
-            
+
             if (stateMode == 1) { // Mode de fonctionnement numero 1 
                 SetNextRobotStateInAutomaticMode();
-            } 
+            }
         }
     }
 }
@@ -234,7 +239,7 @@ void SetNextRobotStateInAutomaticMode() {
 
     else if (robotState.distanceTelemetreExGauche <= 10)
         positionObstacle = OBSTACLE_A_ExGAUCHE_PROCHE;
-    
+
     else if (robotState.distanceTelemetreExGauche <= 20 &&
             robotState.distanceTelemetreExDroit <= 20 &&
             robotState.distanceTelemetreExGauche > 10 &&
@@ -274,7 +279,7 @@ void SetNextRobotStateInAutomaticMode() {
 
     else if (positionObstacle == OBSTACLE_A_ExGAUCHE_PROCHE)
         nextStateRobot = STATE_TOURNE_SUR_PLACE_DROITE;
-    
+
     //Si l?on n?est pas dans la transition de l�?tape en cours
     if (nextStateRobot != stateRobot - 1)
         stateRobot = nextStateRobot;
