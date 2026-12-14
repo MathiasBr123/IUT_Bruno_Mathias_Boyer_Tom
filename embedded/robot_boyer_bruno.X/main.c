@@ -12,6 +12,7 @@
 #include <math.h>
 #include "Toolbox.h"
 #include "uart.h"
+#include "CB_TX1.h"
 
 unsigned char stateRobot;
 unsigned int val;
@@ -55,6 +56,9 @@ int main(void) {
     timestamp = 0;
 
     while (1) {
+        
+        SendMessage((unsigned char*)"Bonjour", 7);
+        __delay32(40000000);
          
         if(SW1){
             stateMode = 1;
