@@ -54,4 +54,3 @@ void __attribute__((interrupt, no_auto_psv)) _U1RXInterrupt(void) {
         U1TXREG = U1RXREG;
     }
 }
-

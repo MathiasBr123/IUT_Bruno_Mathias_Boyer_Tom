@@ -55,10 +55,7 @@ int main(void) {
     timestamp = 0;
 
     while (1) {
-        
-        SendMessageDirect((unsigned char*) "Bonjour", 7);
-        __delay32(40000000);
-        
+         
         if(SW1){
             stateMode = 1;
             timestamp = 0;
