@@ -9,6 +9,7 @@ namespace Robot_interface
     class Protocole
     {
         public const byte startOfFrame = 0xFE;
+        
         public byte CalculateChecksum(int msgFunction, int msgPayloadLength, byte[] msgPayload)
         {
             byte checksum = startOfFrame;
@@ -27,6 +28,26 @@ namespace Robot_interface
             }
             
             return checksum; 
+        }
+
+        void UartEncodeAndSendMessage(int msgFunction, int msgPayloadLength, byte[] msgPayload)
+        {
+            byte[] trame = new byte[6 + msgPayloadLength];
+
+            trame[0] = startOfFrame;
+            trame[1] = (byte)(msgFunction >> 8);
+            trame[2] = (byte)msgFunction;
+            trame[3] = (byte)(msgPayloadLength >> 8);
+            trame[4] = (byte)msgPayloadLength;
+
+            for(int i = 0; i < msgPayloadLength; i++)
+            {
+                trame[5+i] = msgPayload[i];
+            }
+
+            trame[msgPayloadLength + 5] = CalculateChecksum(msgFunction, msgPayloadLength, msgPayload);
+
+            //serialPort1.Write(trame, 0, trame.Length);
         }
     }
 }
