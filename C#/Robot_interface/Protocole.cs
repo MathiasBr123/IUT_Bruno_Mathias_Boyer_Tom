@@ -14,17 +14,18 @@ namespace Robot_interface
             byte checksum = startOfFrame;
             
             //Convertion de msgFunction(16bits) vers msgFunction LSB/MSB (8bits)
-            byte msb_msgFunction = (byte)(msgFunction >> 8);
-            byte lsb_msgFunction = (byte)msgFunction;
+            checksum ^= (byte)(msgFunction >> 8);
+            checksum ^= (byte)msgFunction;
 
             //Convertion de msgPayloadLenght(16bits) vers msgPayloadLenght LSB/MSB (8bits)
-            byte msb_msgPayloadLenght = (byte)(msgPayloadLength >> 8);
-            byte lsb_msgPayloadLenght = (byte)msgPayloadLength;
+            checksum ^= (byte)(msgPayloadLength >> 8);
+            checksum ^= (byte)msgPayloadLength;
 
-            for (int i = 0; ;i++)
+            for (int i = 0; i < msgPayloadLength ;i++)
             {
-
+                checksum ^= msgPayload[i];
             }
+            
             return checksum; 
         }
     }
