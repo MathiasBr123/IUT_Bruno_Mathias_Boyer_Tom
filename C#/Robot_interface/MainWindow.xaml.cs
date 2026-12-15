@@ -43,7 +43,7 @@ namespace Robot_interface
             for (int i = 0; i < robot.byteListReceived.Count; i++)
             {
                 byte b = robot.byteListReceived.Dequeue();
-                TextBoxReception.AppendText("0X" + b.ToString("X2" + "")); 
+                TextBoxReception.AppendText("0X" + b.ToString("X2" + " ")); 
             }
         }
 
