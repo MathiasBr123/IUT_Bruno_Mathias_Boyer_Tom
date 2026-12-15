@@ -30,7 +30,7 @@ namespace Robot_interface
             return checksum; 
         }
 
-        void UartEncodeAndSendMessage(int msgFunction, int msgPayloadLength, byte[] msgPayload)
+        public void UartEncodeAndSendMessage(int msgFunction, int msgPayloadLength, byte[] msgPayload)
         {
             byte[] trame = new byte[6 + msgPayloadLength];
 
