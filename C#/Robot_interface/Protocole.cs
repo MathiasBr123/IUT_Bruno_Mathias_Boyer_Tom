@@ -1,15 +1,42 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO.Ports;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using ExtendedSerialPort_NS;
 
 namespace Robot_interface
 {
     class Protocole
     {
         public const byte startOfFrame = 0xFE;
-        
+
+        public enum StateReception
+        {
+            Waiting,
+            FunctionMSB,
+            FunctionLSB,
+            PayloadLengthMSB,
+            PayloadLengthLSB,
+            Payload,
+            CheckSum
+        }
+
+        StateReception rcvState = StateReception.Waiting;
+        int msgDecodedFunction = 0;
+        int msgDecodedPayloadLength = 0;
+        byte[] msgDecodedPayload;
+        int msgDecodedPayloadIndex = 0;
+
+        private ExtendedSerialPort serialPort1;
+
+        public Protocole(ExtendedSerialPort port)
+        {
+            serialPort1 = port;
+        }
+
         public byte CalculateChecksum(int msgFunction, int msgPayloadLength, byte[] msgPayload)
         {
             byte checksum = startOfFrame;
@@ -30,7 +57,7 @@ namespace Robot_interface
             return checksum; 
         }
 
-        public void UartEncodeAndSendMessage(int msgFunction, int msgPayloadLength, byte[] msgPayload)
+        public void UartEncode(int msgFunction, int msgPayloadLength, byte[] msgPayload)
         {
             byte[] trame = new byte[6 + msgPayloadLength];
 
@@ -47,7 +74,51 @@ namespace Robot_interface
 
             trame[msgPayloadLength + 5] = CalculateChecksum(msgFunction, msgPayloadLength, msgPayload);
 
-            //serialPort1.Write(trame, 0, trame.Length);
+            serialPort1.Write(trame, 0, trame.Length);
         }
+
+        private void DecodeMessage(byte c)
+        {
+            switch (rcvState)
+            {
+                case StateReception.Waiting:
+                    ...
+                break;
+                
+                case StateReception.FunctionMSB:
+                    ...
+                break;
+                
+                case StateReception.FunctionLSB:
+                    ...
+                break;
+                
+                case StateReception.PayloadLengthMSB:
+                    ...
+                break;
+                
+                case StateReception.PayloadLengthLSB:
+                    ...
+                break;
+                
+                case StateReception.Payload:
+                    ...
+                break;
+                
+                case StateReception.CheckSum:
+                    ...
+                if (calculatedChecksum == receivedChecksum)
+                {
+                    //Success, on a un message valide
+                }
+                    ...
+                break;
+                
+                default:
+                    rcvState = StateReception.Waiting;
+                break;
+            }
+        }
+
     }
 }

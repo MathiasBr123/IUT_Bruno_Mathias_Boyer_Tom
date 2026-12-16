@@ -21,6 +21,7 @@ namespace Robot_interface
     public partial class MainWindow : Window
     {
         ExtendedSerialPort serialPort1;
+        Protocole protocole;
         String receivedText;
         DispatcherTimer timerAffichage;
         Robot robot = new Robot();
@@ -31,6 +32,8 @@ namespace Robot_interface
             serialPort1 = new ExtendedSerialPort("COM8", 115200, Parity.None, 8, StopBits.One);
             serialPort1.DataReceived += SerialPort1_DataReceived;
             serialPort1.Open();
+
+            protocole = new Protocole(serialPort1);
 
             timerAffichage = new DispatcherTimer();
             timerAffichage.Interval = new TimeSpan(0, 0, 0, 0, 100);
@@ -43,7 +46,7 @@ namespace Robot_interface
             for (int i = 0; i < robot.byteListReceived.Count; i++)
             {
                 byte b = robot.byteListReceived.Dequeue();
-                TextBoxReception.AppendText("0X" + b.ToString("X2" + " ")); 
+                TextBoxReception.AppendText("0x" + b.ToString("X2") +" "); 
             }
         }
 
@@ -95,12 +98,20 @@ namespace Robot_interface
 
         private void bouttonTest_Click(object sender, RoutedEventArgs e)
         {
+            /*
             byte[] byteList = new byte[20];
             for(int i = 0; i < byteList.Length; i++)
             {
                 byteList[i] = (byte)(2*i);
                 serialPort1.WriteLine("Recu : Byte [" + i + "]" + byteList[i]);
             }
+            */
+
+            String bonjour = "Bonjour";
+            byte[] array = Encoding.ASCII.GetBytes(bonjour);
+
+            protocole.UartEncode((int)0x0080, (int)array.Length, array);
+            
         }
     } 
 }
