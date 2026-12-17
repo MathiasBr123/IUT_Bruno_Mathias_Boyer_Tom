@@ -29,6 +29,8 @@ namespace Robot_interface
         int msgDecodedPayloadLength = 0;
         byte[] msgDecodedPayload;
         int msgDecodedPayloadIndex = 0;
+        byte receivedChecksum = 0;
+        byte calculatedChecksum = 0;
 
         private ExtendedSerialPort serialPort1;
 
@@ -82,36 +84,62 @@ namespace Robot_interface
             switch (rcvState)
             {
                 case StateReception.Waiting:
-                    ...
+                    if (c == 0xFE)
+                    {
+                        rcvState = StateReception.FunctionMSB;
+                    }
                 break;
                 
                 case StateReception.FunctionMSB:
-                    ...
+                    msgDecodedFunction = (c << 8);
+                   
+                    rcvState = StateReception.FunctionLSB;
                 break;
                 
                 case StateReception.FunctionLSB:
-                    ...
+                    msgDecodedFunction = (msgDecodedFunction | c);
+
+                    rcvState = StateReception.PayloadLengthMSB;
                 break;
                 
                 case StateReception.PayloadLengthMSB:
-                    ...
+                    msgDecodedPayloadLength = (c << 8);
+
+                    rcvState = StateReception.PayloadLengthLSB;
                 break;
                 
                 case StateReception.PayloadLengthLSB:
-                    ...
+                    msgDecodedPayloadLength = (msgDecodedPayloadLength | c);
+
+                    if (msgDecodedPayloadLength > 0)
+                    {
+                        rcvState = StateReception.Payload;
+                    }else if(msgDecodedPayloadLength == 0)
+                    {
+                        rcvState = StateReception.CheckSum;
+                    }
                 break;
                 
                 case StateReception.Payload:
-                    ...
+                    msgDecodedPayload[msgDecodedPayloadIndex] = c;
+                    msgDecodedPayloadIndex++;
+
+                    if(msgDecodedPayloadIndex == msgDecodedPayloadLength)
+                    {
+                        rcvState = StateReception.CheckSum;
+                        msgDecodedPayloadIndex = 0;
+                    }
                 break;
                 
                 case StateReception.CheckSum:
-                    ...
-                if (calculatedChecksum == receivedChecksum)
+
+                    receivedChecksum = c;
+
+                if (CalculateChecksum(msgDecodedFunction, msgDecodedPayloadLength, msgDecodedPayload) == receivedChecksum)
                 {
-                    //Success, on a un message valide
+                    
                 }
-                    ...
+                    rcvState = StateReception.Waiting;
                 break;
                 
                 default:
