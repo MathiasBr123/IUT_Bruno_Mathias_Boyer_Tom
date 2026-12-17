@@ -25,7 +25,6 @@ namespace Robot_interface
         String receivedText;
         DispatcherTimer timerAffichage;
         Robot robot = new Robot();
-
         public MainWindow()
         {
             InitializeComponent();
@@ -46,7 +45,8 @@ namespace Robot_interface
             for (int i = 0; i < robot.byteListReceived.Count; i++)
             {
                 byte b = robot.byteListReceived.Dequeue();
-                TextBoxReception.AppendText("0x" + b.ToString("X2") +" "); 
+                TextBoxReception.AppendText("0x" + b.ToString("X2") +" ");
+                protocole.DecodeMessage(b);
             }
         }
 
@@ -107,11 +107,12 @@ namespace Robot_interface
             }
             */
 
-            String bonjour = "Bonjour";
-            byte[] array = Encoding.ASCII.GetBytes(bonjour);
+            byte[] array = Encoding.ASCII.GetBytes("bonjour");
 
-            protocole.UartEncode((int)0x0080, (int)array.Length, array);
-            
+            protocole.UartEncode((int)Protocole.StateProcesdecoded.Text_Process, (int)array.Length, array);
+            //protocole.UartEncode((int)Protocole.StateProcesdecoded.LED_Process, );
+            //protocole.UartEncode((int)Protocole.StateProcesdecoded.IR_Process, );
+            //protocole.UartEncode((int)Protocole.StateProcesdecoded.Speed_Process, );
         }
     } 
 }

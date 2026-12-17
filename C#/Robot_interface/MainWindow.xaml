@@ -8,8 +8,9 @@
         Title="MainWindow" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition/>
+            <RowDefinition Height="250"/>
             <RowDefinition Height="40"/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
@@ -23,10 +24,10 @@
             <TextBox x:Name="TextBoxReception" TextWrapping="Wrap" Background="{x:Null}" TextChanged="TextBox_TextChanged_1" AcceptsReturn="True" IsReadOnly="True"/>
         </GroupBox>
 
-        <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.ColumnSpan="1" HorizontalAlignment="Left" VerticalAlignment="Center">
             <Button x:Name="bouttonEnvoyer"  Content="Envoyer" Width="100" Margin="5,5,5,5" Click="bouttonEnvoyer_Click"/>
             <Button x:Name="bouttonNULL"  Content="Clear" Width="100" Margin="5,5,5,5" Click="bouttonClear"/>
-            <Button x:Name="bouttonTest"  Content="Teste" Width="100" Click="bouttonTest_Click"/>
+            <Button x:Name="bouttonTest"  Content="Teste" Width="100" Margin="5,5,5,5" Click="bouttonTest_Click"/>
         </StackPanel>
     </Grid>
 </Window>

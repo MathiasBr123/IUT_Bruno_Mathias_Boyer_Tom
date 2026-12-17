@@ -5,11 +5,12 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using Accessibility;
 using ExtendedSerialPort_NS;
 
 namespace Robot_interface
 {
-    class Protocole
+    public class Protocole
     {
         public const byte startOfFrame = 0xFE;
 
@@ -23,6 +24,16 @@ namespace Robot_interface
             Payload,
             CheckSum
         }
+
+        public enum StateProcesdecoded
+        {
+            Text_Process = 0x0080,
+            LED_Process = 0x0020,
+            IR_Process = 0x0030,
+            Speed_Process = 0x0040
+        }
+
+        int msgFonctionProcess = 0;
 
         StateReception rcvState = StateReception.Waiting;
         int msgDecodedFunction = 0;
@@ -79,7 +90,7 @@ namespace Robot_interface
             serialPort1.Write(trame, 0, trame.Length);
         }
 
-        private void DecodeMessage(byte c)
+        public void DecodeMessage(byte c)
         {
             switch (rcvState)
             {
@@ -121,6 +132,8 @@ namespace Robot_interface
                 break;
                 
                 case StateReception.Payload:
+                    msgDecodedPayload = new byte[msgDecodedPayloadLength];
+
                     msgDecodedPayload[msgDecodedPayloadIndex] = c;
                     msgDecodedPayloadIndex++;
 
@@ -148,5 +161,26 @@ namespace Robot_interface
             }
         }
 
+        void ProcessDecodedMessage(int msgFunction, int msgPayloadLength, byte[] msgPayload)
+        {
+            switch (msgFunction)
+            {
+                case (int)StateProcesdecoded.Text_Process:
+
+                    break;
+
+                case (int)StateProcesdecoded.LED_Process:
+
+                    break;
+
+                case (int)StateProcesdecoded.IR_Process:
+
+                    break;
+
+                case (int)StateProcesdecoded.Speed_Process:
+
+                    break;
+            }
+        }
     }
 }
