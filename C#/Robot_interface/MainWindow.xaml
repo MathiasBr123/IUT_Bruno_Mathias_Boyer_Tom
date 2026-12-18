@@ -37,7 +37,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <GroupBox Header="Telemetre" Background="#FFDDDDDD" BorderBrush="Black" Margin="10" Grid.Column="0" Grid.Row="3">
+            <GroupBox Header="Telemetre IR" Background="#FFDDDDDD" BorderBrush="Black" Margin="10" Grid.Column="0" Grid.Row="3">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
@@ -48,17 +48,17 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="0">
                         <Label Content="Télemetre Gauche :" Grid.Row="0"/>
                         <Label Grid.Row="0" x:Name="TelemetreGauche"/>
-                        <Label Content="m :" Grid.Row="0"/>
+                        <Label Content="cm" Grid.Row="0"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left"  Grid.Row="1">
                         <Label Content="Télemetre Centre :" Grid.Row="1"/>
                         <Label Grid.Row="1" x:Name="TelemetreCentre"/>
-                        <Label Content="m :" Grid.Row="1"/>
+                        <Label Content="cm" Grid.Row="1"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="2">
                         <Label Content="Télemetre Droit :" Grid.Row="2"/>
                         <Label Grid.Row="2" x:Name="TelemetreDroit"/>
-                        <Label Content="m :" Grid.Row="2"/>
+                        <Label Content="cm" Grid.Row="2"/>
                     </StackPanel>
                 </Grid>
             </GroupBox>

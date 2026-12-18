@@ -10,10 +10,24 @@ using ExtendedSerialPort_NS;
 
 namespace Robot_interface
 {
+    public class LedEventArgs : EventArgs
+    {
+        public int LedNumber;
+        public bool IsOn;
+    }
+
+    public class TelemetreEventArgs : EventArgs
+    {
+        public int Gauche;
+        public int Centre;
+        public int Droite;
+    }
     public class Protocole
     {
         public const byte startOfFrame = 0xFE;
 
+        public event EventHandler<LedEventArgs>? OnLedReceived;
+        public event EventHandler<TelemetreEventArgs>? OnTelemetreReceived;
         public enum StateReception
         {
             Waiting,
@@ -55,7 +69,6 @@ namespace Robot_interface
             byte checksum = startOfFrame;
             
             //Convertion de msgFunction(16bits) vers msgFunction LSB/MSB (8bits)
-            checksum ^= (byte)(msgFunction >> 8);
             checksum ^= (byte)msgFunction;
 
             //Convertion de msgPayloadLenght(16bits) vers msgPayloadLenght LSB/MSB (8bits)
@@ -153,7 +166,7 @@ namespace Robot_interface
 
                 if (CalculateChecksum(msgDecodedFunction, msgDecodedPayloadLength, msgDecodedPayload) == receivedChecksum)
                 {
-                    
+                        ProcessDecodedMessage(msgDecodedFunction, msgDecodedPayloadLength, msgDecodedPayload);
                 }
                     rcvState = StateReception.Waiting;
                 break;
@@ -169,19 +182,34 @@ namespace Robot_interface
             {
                 case (int)StateProcesdecoded.Text_Process:
 
-                    break;
+                break;
 
                 case (int)StateProcesdecoded.LED_Process:
-
-                    break;
+                    if(msgPayloadLength == 2)
+                    {
+                        OnLedReceived?.Invoke(this, new LedEventArgs
+                        {
+                            LedNumber = msgPayload[0],
+                            IsOn = (msgPayload[1] == 1)
+                        });
+                    }
+                break;
 
                 case (int)StateProcesdecoded.IR_Process:
-
-                    break;
+                    if(msgPayloadLength == 3)
+                    {
+                        OnTelemetreReceived?.Invoke(this, new TelemetreEventArgs
+                        {
+                            Gauche = msgPayload[0],
+                            Centre = msgPayload[1],
+                            Droite = msgPayload[2]
+                        });
+                    }
+                break;
 
                 case (int)StateProcesdecoded.Speed_Process:
 
-                    break;
+                break;
             }
         }
     }

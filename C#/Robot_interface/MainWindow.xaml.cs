@@ -12,6 +12,7 @@ using System.Windows.Shapes;
 using ExtendedSerialPort_NS;
 using System.IO.Ports;
 using System.Windows.Threading;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Robot_interface
 {
@@ -39,6 +40,8 @@ namespace Robot_interface
             timerAffichage.Tick += TimerAffichage_Tick;
             timerAffichage.Start();
 
+            protocole.OnTelemetreReceived += Protocole_OnTelemetreReceived;
+
         }
         private void TimerAffichage_Tick(object? sender, EventArgs e)
         {
@@ -48,6 +51,13 @@ namespace Robot_interface
                 TextBoxReception.AppendText("0x" + b.ToString("X2") +" ");
                 protocole.DecodeMessage(b);
             }
+        }
+
+        private void Protocole_OnTelemetreReceived(object? sender, TelemetreEventArgs e)
+        {
+            TelemetreGauche.Content = e.Gauche;
+            TelemetreCentre.Content = e.Centre;
+            TelemetreDroit.Content = e.Droite;
         }
 
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -108,10 +118,12 @@ namespace Robot_interface
             */
 
             byte[] array = Encoding.ASCII.GetBytes("bonjour");
+            byte[] dataLedTest = new byte[] {0x01, 0x01};
+            byte[] dataIRTest = new byte[] { 0x20, 0x0F, 0x1A, 0x32 }; 
+            //protocole.UartEncode((int)Protocole.StateProcesdecoded.Text_Process, (int)array.Length, array);
+            //protocole.UartEncode((int)Protocole.StateProcesdecoded.LED_Process, (int)dataLedTest.Length, dataLedTest);
 
-            protocole.UartEncode((int)Protocole.StateProcesdecoded.Text_Process, (int)array.Length, array);
-            //protocole.UartEncode((int)Protocole.StateProcesdecoded.LED_Process, );
-            //protocole.UartEncode((int)Protocole.StateProcesdecoded.IR_Process, );
+            protocole.UartEncode((int)Protocole.StateProcesdecoded.IR_Process, (int)dataIRTest.Length, dataIRTest);
             //protocole.UartEncode((int)Protocole.StateProcesdecoded.Speed_Process, );
         }
     } 
