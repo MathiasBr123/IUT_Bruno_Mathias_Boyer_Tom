@@ -125,6 +125,9 @@ namespace Robot_interface
                     if (msgDecodedPayloadLength > 0)
                     {
                         rcvState = StateReception.Payload;
+                    }else if(msgDecodedPayloadLength > 300)
+                    {
+                        rcvState = StateReception.Waiting;
                     }else if(msgDecodedPayloadLength == 0)
                     {
                         rcvState = StateReception.CheckSum;
@@ -160,7 +163,6 @@ namespace Robot_interface
                 break;
             }
         }
-
         void ProcessDecodedMessage(int msgFunction, int msgPayloadLength, byte[] msgPayload)
         {
             switch (msgFunction)

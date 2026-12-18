@@ -29,5 +29,88 @@
             <Button x:Name="bouttonNULL"  Content="Clear" Width="100" Margin="5,5,5,5" Click="bouttonClear"/>
             <Button x:Name="bouttonTest"  Content="Teste" Width="100" Margin="5,5,5,5" Click="bouttonTest_Click"/>
         </StackPanel>
+
+        <Grid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Telemetre" Background="#FFDDDDDD" BorderBrush="Black" Margin="10" Grid.Column="0" Grid.Row="3">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="0">
+                        <Label Content="Télemetre Gauche :" Grid.Row="0"/>
+                        <Label Grid.Row="0" x:Name="TelemetreGauche"/>
+                        <Label Content="m :" Grid.Row="0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left"  Grid.Row="1">
+                        <Label Content="Télemetre Centre :" Grid.Row="1"/>
+                        <Label Grid.Row="1" x:Name="TelemetreCentre"/>
+                        <Label Content="m :" Grid.Row="1"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="2">
+                        <Label Content="Télemetre Droit :" Grid.Row="2"/>
+                        <Label Grid.Row="2" x:Name="TelemetreDroit"/>
+                        <Label Content="m :" Grid.Row="2"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+            <GroupBox Header="Speed" Background="#FFDDDDDD" BorderBrush="Black" Margin="10" Grid.Column="1" Grid.Row="3">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Label Content="Vitesse Moteur Gauche :" Grid.Row="0"/>
+                    <Label Content="Vitesse Moteur Gauche :" Grid.Row="1"/>
+                </Grid>
+            </GroupBox>
+            <GroupBox Header="LED" Background="#FFDDDDDD" BorderBrush="Black" Margin="10" Grid.Column="2" Grid.Row="3">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="0">
+                        <Button x:Name="led1" Background="White" Height="15" Width="15" HorizontalAlignment="Left"/>
+                        <Label Content="LED 1" FontSize="9"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="1">
+                        <Button x:Name="led2" Background="White" Height="15" Width="15" HorizontalAlignment="Left"/>
+                        <Label Content="LED 2" FontSize="9"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="2">
+                        <Button x:Name="led3" Background="White" Height="15" Width="15" HorizontalAlignment="Left"/>
+                        <Label Content="LED 3" FontSize="9"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="3">
+                        <Button x:Name="led4" Background="White" Height="15" Width="15" HorizontalAlignment="Left"/>
+                        <Label Content="LED 4" FontSize="9"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="4">
+                        <Button x:Name="led5" Background="White" Height="15" Width="15" HorizontalAlignment="Left"/>
+                        <Label Content="LED 5" FontSize="9"/>
+                    </StackPanel>
+
+                </Grid>
+            </GroupBox>
+        </Grid>
+
     </Grid>
 </Window>
