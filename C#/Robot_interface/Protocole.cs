@@ -145,10 +145,11 @@ namespace Robot_interface
                     {
                         rcvState = StateReception.CheckSum;
                     }
+                    msgDecodedPayload = new byte[msgDecodedPayloadLength];
+                    msgDecodedPayloadIndex = 0;
                 break;
                 
                 case StateReception.Payload:
-                    msgDecodedPayload = new byte[msgDecodedPayloadLength];
 
                     msgDecodedPayload[msgDecodedPayloadIndex] = c;
                     msgDecodedPayloadIndex++;

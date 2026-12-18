@@ -55,11 +55,31 @@ namespace Robot_interface
 
         private void Protocole_OnTelemetreReceived(object? sender, TelemetreEventArgs e)
         {
-            TelemetreGauche.Content = e.Gauche;
-            TelemetreCentre.Content = e.Centre;
-            TelemetreDroit.Content = e.Droite;
+            TelemetreGauche.Content = e.Gauche + " cm";
+            TelemetreCentre.Content = e.Centre + " cm";
+            TelemetreDroit.Content = e.Droite + " cm";
         }
 
+        private void Protocole_OnLedReceived(Object? sender, LedEventArgs e)
+        {
+            switch (e.LedNumber)
+            {
+                case 1:
+                    if (e.IsOn)
+                    {
+                        led1.Background = Brushes.Blue;
+                    }
+                break;
+
+                case 2:
+                    if (e.IsOn)
+                    {
+                        led2.Background = Brushes.Blue;
+                    }
+                break;
+
+            }
+        }
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
 
@@ -119,10 +139,9 @@ namespace Robot_interface
 
             byte[] array = Encoding.ASCII.GetBytes("bonjour");
             byte[] dataLedTest = new byte[] {0x01, 0x01};
-            byte[] dataIRTest = new byte[] { 0x20, 0x0F, 0x1A, 0x32 }; 
+            byte[] dataIRTest = new byte[] { 0x20, 0x0F, 0x1A}; 
             //protocole.UartEncode((int)Protocole.StateProcesdecoded.Text_Process, (int)array.Length, array);
-            //protocole.UartEncode((int)Protocole.StateProcesdecoded.LED_Process, (int)dataLedTest.Length, dataLedTest);
-
+            protocole.UartEncode((int)Protocole.StateProcesdecoded.LED_Process, (int)dataLedTest.Length, dataLedTest);
             protocole.UartEncode((int)Protocole.StateProcesdecoded.IR_Process, (int)dataIRTest.Length, dataIRTest);
             //protocole.UartEncode((int)Protocole.StateProcesdecoded.Speed_Process, );
         }
