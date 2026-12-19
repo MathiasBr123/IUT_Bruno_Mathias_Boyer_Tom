@@ -43,24 +43,29 @@ namespace ExtendedSerialPort_NS
                             base.PortName = PortNameFound;
                             try
                             {
+                                //Modif : si le port est resté ouvert après une déconnexion, on le ferme d'abord
+                                if (base.IsOpen)
+                                {
+                                    try { base.Close(); } catch { }
+                                }
                                 base.Open();
                                 IsSerialPortConnected = true;
-                                Console.WriteLine("Connection to serial port successful.");
+                                System.Diagnostics.Debug.WriteLine("Connection to serial port " + PortName + " successful.");
                                 //On lance les acquisitions
                                 ContinuousRead();
                                 //On suspend le Thread de connexion
                                 StopTryingToConnect();
                             }
-                            catch
+                            catch (Exception exception)
                             {
                                 IsSerialPortConnected = false;
-                                Console.WriteLine("Connection to serial port failed.");
+                                System.Diagnostics.Debug.WriteLine("Connection to serial port " + PortName + " failed : " + exception.Message);
                             }
                         }
                         else
                         {
                             IsSerialPortConnected = false;
-                            Console.WriteLine("Serial port not found.");
+                            System.Diagnostics.Debug.WriteLine("Serial port not found.");
                         }
                         Thread.Sleep(2000);
                     }
@@ -118,34 +123,81 @@ namespace ExtendedSerialPort_NS
         private void ContinuousRead()
         {
             byte[] buffer = new byte[4096];
+            int erreursConsecutives = 0;
 
             //On lance une action asynchrone de lecture sur le port série
             Action kickoffRead = null;
-            kickoffRead = (Action)(() => BaseStream.BeginRead(buffer, 0, buffer.Length, delegate (IAsyncResult ar)
+            kickoffRead = (Action)(() =>
             {
-                //try
+                try
                 {
-                    //On récupère le buffer avec les datas dispo
-                    int count = BaseStream.EndRead(ar);
-                    byte[] dst = new byte[count];
-                    Buffer.BlockCopy(buffer, 0, dst, 0, count);
-                    //On lance un évènement OnDatReceived
-                    OnDataReceived(dst);
+                    BaseStream.BeginRead(buffer, 0, buffer.Length, delegate (IAsyncResult ar)
+                    {
+                        byte[] dst;
+                        //Modif : try/catch réactivé (il était commenté dans la version d'origine)
+                        try
+                        {
+                            //On récupère le buffer avec les datas dispo
+                            int count = BaseStream.EndRead(ar);
+                            dst = new byte[count];
+                            Buffer.BlockCopy(buffer, 0, dst, 0, count);
+                            erreursConsecutives = 0;
+                        }
+                        catch (Exception exception)
+                        {
+                            //Lecture annulée par le pilote (erreur de trame au reset de l'Arduino,
+                            //câble débranché...). On ne plante plus.
+                            System.Diagnostics.Debug.WriteLine("ExtendedSerialPort : lecture interrompue (" + exception.Message + ")");
+                            erreursConsecutives++;
+                            //Le port n'est perdu que s'il a disparu de la liste des ports de Windows
+                            //(câble débranché). Une lecture annulée par le reset de l'Arduino ne compte pas.
+                            bool portToujoursPresent = base.IsOpen && SerialPort.GetPortNames().Contains(PortName);
+                            if (portToujoursPresent)
+                            {
+                                //On laisse le temps à l'Arduino de redémarrer si les erreurs s'enchaînent,
+                                //puis on relance une lecture
+                                if (erreursConsecutives > 3)
+                                    Thread.Sleep(200);
+                                kickoffRead();
+                            }
+                            else
+                            {
+                                //Le port ne répond plus : on se déconnecte et on retente la connexion
+                                HandleDisconnection();
+                            }
+                            return;
+                        }
+
+                        //On lance un évènement OnDatReceived (hors du try : une erreur dans
+                        //le code de l'interface reste visible et n'est pas prise pour une déconnexion)
+                        OnDataReceived(dst);
+
+                        if (IsSerialPortConnected)
+                        {
+                            //Si on est connecté, on relance l'acquisition en boucle
+                            kickoffRead();
+                        }
+                    }, null);
                 }
-                //catch (Exception exception)
-                //{
-                //    //SI le port ne répond pas
-                //    Console.WriteLine("OptimizedSerialPort exception !");
-                //    IsSerialPortConnected = false;
-                //}
-                if (IsSerialPortConnected)
+                catch
                 {
-                    //Si on est connecté, on relance l'acquisition en boucle
-                    kickoffRead();
+                    //Impossible de lancer une lecture : le port n'est plus utilisable
+                    HandleDisconnection();
                 }
-            }, null));
+            });
 
             kickoffRead();
+        }
+
+        //Modif : gestion de la déconnexion (ferme le port et relance le thread de connexion)
+        private void HandleDisconnection()
+        {
+            if (!IsSerialPortConnected)
+                return;
+            IsSerialPortConnected = false;
+            System.Diagnostics.Debug.WriteLine("Serial port disconnected.");
+            try { base.Close(); } catch { }
+            StartTryingToConnect();
         }
 
         //Input events
@@ -157,7 +209,7 @@ namespace ExtendedSerialPort_NS
                 {
                     //Quand on reçoit un message à envoyer, on le fait partir
                     Write(msg, 0, msg.Length);
-                    //Console.WriteLine("Message sent:" + DateTime.Now.Millisecond.ToString());
+                    //System.Diagnostics.Debug.WriteLine("Message sent:" + DateTime.Now.Millisecond.ToString());
                 }
                 catch
                 {

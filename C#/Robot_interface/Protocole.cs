@@ -22,12 +22,22 @@ namespace Robot_interface
         public int Centre;
         public int Droite;
     }
+
+    public class SpeedEventArgs : EventArgs
+    {
+        public int speedLeft;
+        public int speedRight;
+    }
+
     public class Protocole
     {
         public const byte startOfFrame = 0xFE;
+        public const int MaxLengthOfTrame = 128;
 
         public event EventHandler<LedEventArgs>? OnLedReceived;
         public event EventHandler<TelemetreEventArgs>? OnTelemetreReceived;
+
+        public event EventHandler<SpeedEventArgs>? OnSpeedReceived;
         public enum StateReception
         {
             Waiting,
@@ -100,7 +110,7 @@ namespace Robot_interface
 
             trame[msgPayloadLength + 5] = CalculateChecksum(msgFunction, msgPayloadLength, msgPayload);
 
-            serialPort1.Write(trame, 0, trame.Length);
+            serialPort1.SendMessage(this, trame);
         }
 
         public void DecodeMessage(byte c)
@@ -135,18 +145,20 @@ namespace Robot_interface
                 case StateReception.PayloadLengthLSB:
                     msgDecodedPayloadLength = (msgDecodedPayloadLength | c);
 
-                    if (msgDecodedPayloadLength > 0)
-                    {
-                        rcvState = StateReception.Payload;
-                    }else if(msgDecodedPayloadLength > 300)
+                    if (msgDecodedPayloadLength > MaxLengthOfTrame)
                     {
                         rcvState = StateReception.Waiting;
-                    }else if(msgDecodedPayloadLength == 0)
+                    }else if(msgDecodedPayloadLength > 0)
+                    {
+                        rcvState = StateReception.Payload;
+
+                        msgDecodedPayload = new byte[msgDecodedPayloadLength];
+                        msgDecodedPayloadIndex = 0;
+                    }
+                    else if(msgDecodedPayloadLength == 0)
                     {
                         rcvState = StateReception.CheckSum;
                     }
-                    msgDecodedPayload = new byte[msgDecodedPayloadLength];
-                    msgDecodedPayloadIndex = 0;
                 break;
                 
                 case StateReception.Payload:
@@ -209,7 +221,14 @@ namespace Robot_interface
                 break;
 
                 case (int)StateProcesdecoded.Speed_Process:
-
+                    if (msgPayloadLength == 2)
+                    {
+                        OnSpeedReceived?.Invoke(this, new SpeedEventArgs
+                        {
+                            speedLeft = msgPayload[0],
+                            speedRight = msgPayload[1]
+                        });
+                    }
                 break;
             }
         }

@@ -10,7 +10,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="250"/>
             <RowDefinition Height="40"/>
-            <RowDefinition/>
+            <RowDefinition Height="145"/>
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
@@ -24,20 +24,14 @@
             <TextBox x:Name="TextBoxReception" TextWrapping="Wrap" Background="{x:Null}" TextChanged="TextBox_TextChanged_1" AcceptsReturn="True" IsReadOnly="True"/>
         </GroupBox>
 
-        <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.ColumnSpan="1" HorizontalAlignment="Left" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Center">
             <Button x:Name="bouttonEnvoyer"  Content="Envoyer" Width="100" Margin="5,5,5,5" Click="bouttonEnvoyer_Click"/>
             <Button x:Name="bouttonNULL"  Content="Clear" Width="100" Margin="5,5,5,5" Click="bouttonClear"/>
             <Button x:Name="bouttonTest"  Content="Teste" Width="100" Margin="5,5,5,5" Click="bouttonTest_Click"/>
         </StackPanel>
 
-        <Grid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <GroupBox Header="Telemetre IR" Background="#FFDDDDDD" BorderBrush="Black" Margin="10" Grid.Column="0" Grid.Row="3">
+        <StackPanel Orientation="Horizontal" Grid.Row="3" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <GroupBox Header="Telemetre IR" Background="#FFDDDDDD" BorderBrush="Black" Margin="5" Grid.Column="0" Grid.Row="3" Width="185" HorizontalAlignment="Left">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
@@ -59,18 +53,26 @@
                     </StackPanel>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="Speed" Background="#FFDDDDDD" BorderBrush="Black" Margin="10" Grid.Column="1" Grid.Row="3">
+            
+            <GroupBox Header="Speed" Background="#FFDDDDDD" BorderBrush="Black" Margin="5" Grid.Column="1" Grid.Row="3" Width="220" HorizontalAlignment="Left">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <Label Content="Vitesse Moteur Gauche :" Grid.Row="0"/>
-                    <Label Content="Vitesse Moteur Gauche :" Grid.Row="1"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="0">
+                        <Label Content="Vitesse Moteur Gauche :" Grid.Row="0"/>
+                        <Label x:Name="SpeedLeft"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="1">
+                        <Label Content="Vitesse Moteur Gauche :" Grid.Row="1"/>
+                        <Label x:Name="SpeedRight"/>
+                    </StackPanel>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="LED" Background="#FFDDDDDD" BorderBrush="Black" Margin="10" Grid.Column="2" Grid.Row="3">
+            
+            <GroupBox Header="LED" Background="#FFDDDDDD" BorderBrush="Black" Margin="5" Grid.Column="2" Grid.Row="3" Width="80" HorizontalAlignment="Left">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
@@ -79,7 +81,7 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-                    
+
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="0">
                         <Button x:Name="led1" Background="White" Height="15" Width="15" HorizontalAlignment="Left"/>
                         <Label Content="LED 1" FontSize="9"/>
@@ -107,7 +109,6 @@
 
                 </Grid>
             </GroupBox>
-        </Grid>
-
+        </StackPanel>
     </Grid>
 </Window>

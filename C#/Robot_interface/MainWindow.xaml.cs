@@ -26,10 +26,12 @@ namespace Robot_interface
         String receivedText;
         DispatcherTimer timerAffichage;
         Robot robot = new Robot();
+
         public MainWindow()
         {
             InitializeComponent();
-            serialPort1 = new ExtendedSerialPort("COM8", 115200, Parity.None, 8, StopBits.One);
+            // A luniv COM8 chez mois COM3
+            serialPort1 = new ExtendedSerialPort("COM3", 115200, Parity.None, 8, StopBits.One);
             serialPort1.DataReceived += SerialPort1_DataReceived;
             serialPort1.Open();
 
@@ -41,6 +43,8 @@ namespace Robot_interface
             timerAffichage.Start();
 
             protocole.OnTelemetreReceived += Protocole_OnTelemetreReceived;
+            protocole.OnLedReceived += Protocole_OnLedReceived;
+            protocole.OnSpeedReceived += Protocole_OnSpeedReceived;
 
         }
         private void TimerAffichage_Tick(object? sender, EventArgs e)
@@ -78,7 +82,33 @@ namespace Robot_interface
                     }
                 break;
 
+                case 3:
+                    if (e.IsOn)
+                    {
+                        led3.Background = Brushes.Blue;
+                    }
+                break;
+
+                case 4:
+                    if (e.IsOn)
+                    {
+                        led4.Background = Brushes.Blue;
+                    }
+                break;
+
+                case 5:
+                    if (e.IsOn)
+                    {
+                        led5.Background = Brushes.Blue;
+                    }
+                break;
             }
+        }
+
+        private void Protocole_OnSpeedReceived(object? sender, SpeedEventArgs e)
+        {
+            SpeedLeft.Content = e.speedLeft + " %";
+            SpeedRight.Content = e.speedRight + " %";
         }
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
@@ -139,11 +169,13 @@ namespace Robot_interface
 
             byte[] array = Encoding.ASCII.GetBytes("bonjour");
             byte[] dataLedTest = new byte[] {0x01, 0x01};
-            byte[] dataIRTest = new byte[] { 0x20, 0x0F, 0x1A}; 
+            byte[] dataIRTest = new byte[] { 0x20, 0x0F, 0x1A };
+            byte[] dateSpeedTest = new byte[] { 0xB3, 0xA7 };
+
             //protocole.UartEncode((int)Protocole.StateProcesdecoded.Text_Process, (int)array.Length, array);
             protocole.UartEncode((int)Protocole.StateProcesdecoded.LED_Process, (int)dataLedTest.Length, dataLedTest);
             protocole.UartEncode((int)Protocole.StateProcesdecoded.IR_Process, (int)dataIRTest.Length, dataIRTest);
-            //protocole.UartEncode((int)Protocole.StateProcesdecoded.Speed_Process, );
+            protocole.UartEncode((int)Protocole.StateProcesdecoded.Speed_Process, (int)dateSpeedTest.Length, dateSpeedTest);
         }
     } 
 }

@@ -5,6 +5,8 @@ VisualStudioVersion = 17.12.35521.163 d17.12
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Robot_interface", "Robot_interface.csproj", "{5555B33E-D96A-42B3-AD4B-4E9FE9838D8D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExtendedSerialPort", "..\ExtendedSerialPort .NET6\ExtendedSerialPort\ExtendedSerialPort\ExtendedSerialPort.csproj", "{E7FDD7A2-C48F-46D3-99B4-507BDCDE3882}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{5555B33E-D96A-42B3-AD4B-4E9FE9838D8D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5555B33E-D96A-42B3-AD4B-4E9FE9838D8D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5555B33E-D96A-42B3-AD4B-4E9FE9838D8D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E7FDD7A2-C48F-46D3-99B4-507BDCDE3882}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7FDD7A2-C48F-46D3-99B4-507BDCDE3882}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7FDD7A2-C48F-46D3-99B4-507BDCDE3882}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E7FDD7A2-C48F-46D3-99B4-507BDCDE3882}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
