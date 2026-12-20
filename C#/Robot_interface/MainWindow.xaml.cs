@@ -72,6 +72,8 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led1.Background = Brushes.Blue;
+                    }else if(e.IsOn == 0){
+                        led1.Background = Brushes.White;
                     }
                 break;
 
@@ -79,6 +81,8 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led2.Background = Brushes.Blue;
+                    }else if(e.IsOn == 0){
+                        led2.Background = Brushes.White;
                     }
                 break;
 
@@ -86,6 +90,8 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led3.Background = Brushes.Blue;
+                    }else if(e.IsOn == 0){
+                        led3.Background = Brushes.White;
                     }
                 break;
 
@@ -93,6 +99,8 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led4.Background = Brushes.Blue;
+                    }else if(e.IsOn == 0){
+                        led4.Background = Brushes.White;
                     }
                 break;
 
@@ -100,6 +108,8 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led5.Background = Brushes.Blue;
+                    }else if(e.IsOn == 0){
+                        led5.Background = Brushes.White;
                     }
                 break;
             }
