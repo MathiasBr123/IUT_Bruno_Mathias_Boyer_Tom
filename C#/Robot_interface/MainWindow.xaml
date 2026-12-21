@@ -6,6 +6,17 @@
         xmlns:local="clr-namespace:Robot_interface"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="1.5"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+    </Window.Resources>
+    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="250"/>
@@ -30,6 +41,11 @@
             <Button x:Name="bouttonTest"  Content="Teste" Width="100" Margin="5,5,5,5" Click="bouttonTest_Click"/>
         </StackPanel>
 
+        <StackPanel Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="25, 0, 0, 0" Grid.ColumnSpan="2" Orientation="Horizontal">
+            <Button x:Name="AfficheReceptioBox" Height="20" Width="20" Background="White" Click="lookCharButtonClick" />
+            <Label Content="Afficher les caratère entrant"/>
+        </StackPanel>
+        
         <StackPanel Orientation="Horizontal" Grid.Row="3" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Center">
             <GroupBox Header="Telemetre IR" Background="#FFDDDDDD" BorderBrush="Black" Margin="5" Grid.Column="0" Grid.Row="3" Width="185" HorizontalAlignment="Left">
                 <Grid>

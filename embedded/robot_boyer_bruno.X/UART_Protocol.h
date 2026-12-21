@@ -25,5 +25,13 @@ typedef enum StateReception{
     CheckSum
 } StateReception;
 
+typedef enum StateProcesdecoded
+{
+    Text_Process = 0x0080,
+    LED_Process = 0x0020,
+    IR_Process = 0x0030,
+    Speed_Process = 0x0040
+} FunctionTrame; 
+
 #endif	/* UART_PROTOCOL_H */
 

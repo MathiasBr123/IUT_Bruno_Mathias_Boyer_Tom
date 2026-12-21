@@ -79,6 +79,7 @@ namespace Robot_interface
             byte checksum = startOfFrame;
             
             //Convertion de msgFunction(16bits) vers msgFunction LSB/MSB (8bits)
+            checksum ^= (byte)(msgFunction >> 8);
             checksum ^= (byte)msgFunction;
 
             //Convertion de msgPayloadLenght(16bits) vers msgPayloadLenght LSB/MSB (8bits)

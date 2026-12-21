@@ -27,6 +27,8 @@ namespace Robot_interface
         DispatcherTimer timerAffichage;
         Robot robot = new Robot();
 
+        bool StateAfficheDisplay = false;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -46,13 +48,19 @@ namespace Robot_interface
             protocole.OnLedReceived += Protocole_OnLedReceived;
             protocole.OnSpeedReceived += Protocole_OnSpeedReceived;
 
+
         }
         private void TimerAffichage_Tick(object? sender, EventArgs e)
         {
             for (int i = 0; i < robot.byteListReceived.Count; i++)
             {
                 byte b = robot.byteListReceived.Dequeue();
-                TextBoxReception.AppendText("0x" + b.ToString("X2") +" ");
+
+                if(StateAfficheDisplay == true)
+                {
+                    TextBoxReception.AppendText("0x" + b.ToString("X2") + " ");
+                }
+
                 protocole.DecodeMessage(b);
             }
         }
@@ -72,7 +80,8 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led1.Background = Brushes.Blue;
-                    }else if(e.IsOn == 0){
+                    }else if(e.IsOn == false)
+                    {
                         led1.Background = Brushes.White;
                     }
                 break;
@@ -81,7 +90,8 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led2.Background = Brushes.Blue;
-                    }else if(e.IsOn == 0){
+                    }else if(e.IsOn == false)
+                    {
                         led2.Background = Brushes.White;
                     }
                 break;
@@ -90,7 +100,8 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led3.Background = Brushes.Blue;
-                    }else if(e.IsOn == 0){
+                    }else if(e.IsOn == false)
+                    {
                         led3.Background = Brushes.White;
                     }
                 break;
@@ -99,7 +110,8 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led4.Background = Brushes.Blue;
-                    }else if(e.IsOn == 0){
+                    }else if(e.IsOn == false)
+                    {
                         led4.Background = Brushes.White;
                     }
                 break;
@@ -108,7 +120,7 @@ namespace Robot_interface
                     if (e.IsOn)
                     {
                         led5.Background = Brushes.Blue;
-                    }else if(e.IsOn == 0){
+                    }else if(e.IsOn == false){
                         led5.Background = Brushes.White;
                     }
                 break;
@@ -168,6 +180,7 @@ namespace Robot_interface
 
         private void bouttonTest_Click(object sender, RoutedEventArgs e)
         {
+            //Version 1.0 du bouton de test
             /*
             byte[] byteList = new byte[20];
             for(int i = 0; i < byteList.Length; i++)
@@ -186,6 +199,20 @@ namespace Robot_interface
             protocole.UartEncode((int)Protocole.StateProcesdecoded.LED_Process, (int)dataLedTest.Length, dataLedTest);
             protocole.UartEncode((int)Protocole.StateProcesdecoded.IR_Process, (int)dataIRTest.Length, dataIRTest);
             protocole.UartEncode((int)Protocole.StateProcesdecoded.Speed_Process, (int)dateSpeedTest.Length, dateSpeedTest);
+        }
+
+        private void lookCharButtonClick(object sender, RoutedEventArgs e)
+        {
+            if (StateAfficheDisplay == true)
+            {
+                StateAfficheDisplay = false;
+                AfficheReceptioBox.Background = Brushes.White;
+            }
+            else if (StateAfficheDisplay == false)
+            {
+                StateAfficheDisplay = true;
+                AfficheReceptioBox.Background = Brushes.Green;
+            }
         }
     } 
 }

@@ -1,6 +1,7 @@
 #include <xc.h>
 #include "UART_Protocol.h"
 #include "CB_TX1.h"
+#include "Robot.h"
 
 const unsigned char SOF = 0xFE;
 
@@ -47,7 +48,7 @@ void UartEncodeAndSendMessage(int msgFunction, int msgPayloadLength, unsigned ch
     SendMessage(trame, 6 + msgPayloadLength);
 }
 
-StateReception rcvState = StateReception.Waiting;
+StateReception rcvState = Waiting;
 
 int msgDecodedFunction = 0;
 int msgDecodedPayloadLength = 0;
@@ -59,61 +60,61 @@ void UartDecodeMessage(unsigned char c)
 {
     switch (rcvState)
     {
-        case StateReception.Waiting:
+        case Waiting:
             if (c == 0xFE)
             {
-                rcvState = StateReception.FunctionMSB;
+                rcvState = FunctionMSB;
             }
         break;
 
-        case StateReception.FunctionMSB:
+        case FunctionMSB:
             msgDecodedFunction = (c << 8);
 
-            rcvState = StateReception.FunctionLSB;
+            rcvState = FunctionLSB;
         break;
 
-        case StateReception.FunctionLSB:
+        case FunctionLSB:
             msgDecodedFunction = (msgDecodedFunction | c);
 
-            rcvState = StateReception.PayloadLengthMSB;
+            rcvState = PayloadLengthMSB;
         break;
 
-        case StateReception.PayloadLengthMSB:
+        case PayloadLengthMSB:
             msgDecodedPayloadLength = (c << 8);
 
-            rcvState = StateReception.PayloadLengthLSB;
+            rcvState = PayloadLengthLSB;
         break;
 
-        case StateReception.PayloadLengthLSB:
+        case PayloadLengthLSB:
             msgDecodedPayloadLength = (msgDecodedPayloadLength | c);
 
             if (msgDecodedPayloadLength > MAX_PAYLOAD_LENGTH)
             {
-                rcvState = StateReception.Waiting;
+                rcvState = Waiting;
             }else if(msgDecodedPayloadLength > 0)
             {
-                rcvState = StateReception.Payload;
+                rcvState = Payload;
                 msgDecodedPayloadIndex = 0;
             }else if(msgDecodedPayloadLength == 0)
             {
-                rcvState = StateReception.CheckSum;
+                rcvState = CheckSum;
             }
             
         break;
 
-        case StateReception.Payload:
+        case Payload:
 
             msgDecodedPayload[msgDecodedPayloadIndex] = c;
             msgDecodedPayloadIndex++;
 
             if(msgDecodedPayloadIndex == msgDecodedPayloadLength)
             {
-                rcvState = StateReception.CheckSum;
+                rcvState = CheckSum;
                 msgDecodedPayloadIndex = 0;
             }
         break;
 
-        case StateReception.CheckSum:
+        case CheckSum:
 
             receivedChecksum = c;
 
@@ -121,11 +122,11 @@ void UartDecodeMessage(unsigned char c)
         {
                 UartProcessDecodedMessage(msgDecodedFunction, msgDecodedPayloadLength, msgDecodedPayload);
         }
-            rcvState = StateReception.Waiting;
+            rcvState = Waiting;
         break;
 
         default:
-            rcvState = StateReception.Waiting;
+            rcvState = Waiting;
         break;
     }
 }
@@ -140,3 +141,14 @@ void UartProcessDecodedMessage(int function, int payloadLength, unsigned char* p
 //*************************************************************************/
 //Fonctions correspondant aux messages
 //*************************************************************************/
+
+void SendRangeIR (volatile ROBOT_STATE_BITS *robotState)
+{
+    unsigned char IR_Range[3] = {0};
+    
+    IR_Range[0] = (unsigned char)robotState->distanceTelemetreGauche;
+    IR_Range[1] = (unsigned char)robotState->distanceTelemetreCentre;
+    IR_Range[2] = (unsigned char)robotState->distanceTelemetreDroit;
+    
+    UartEncodeAndSendMessage((int)IR_Process, 3, IR_Range);
+}

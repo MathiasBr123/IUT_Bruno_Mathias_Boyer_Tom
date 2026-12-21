@@ -14,6 +14,7 @@
 #include "uart.h"
 #include "CB_TX1.h"
 #include "CB_RX1.h"
+#include "UART_Protocol.h"
 
 unsigned char stateRobot;
 unsigned int val;
@@ -62,8 +63,6 @@ int main(void) {
             unsigned char c = CB_RX1_Get();
             SendMessage(&c, 1);
         }
-        __delay32(1000);
-
         
         if (SW1) {
             stateMode = 1;
@@ -110,6 +109,8 @@ int main(void) {
             if (stateMode == 1) { // Mode de fonctionnement numero 1 
                 SetNextRobotStateInAutomaticMode();
             }
+            //Ocupe 20% de la bande passente de la comunication
+            SendRangeIR(&robotState); 
         }
     }
 }
@@ -322,7 +323,7 @@ void SetNextRobotStateInAutomaticMode() {
 //    //robotState.targetMagnitude = sqrtf((Vx*Vx) + (Vy*Vy));
 //
 //}
-
+/*
 void OperatingMotor(void) {
 
     float compensationMG;
@@ -340,7 +341,7 @@ void OperatingMotor(void) {
 
     PWMSetSpeedConsigne(power + compensationMD, MOTOR_DROIT);
     PWMSetSpeedConsigne(power + compensationMG, MOTOR_GAUCHE);
-
+}*/
     /*
     if(robotState.targetAngle > 7){
         if(robotState.targetAngle > 7 && robotState.targetAngle <= 15){
@@ -382,4 +383,3 @@ void OperatingMotor(void) {
         break;
     }
      */
-}

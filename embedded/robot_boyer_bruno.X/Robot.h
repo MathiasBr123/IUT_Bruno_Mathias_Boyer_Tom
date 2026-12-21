@@ -25,9 +25,6 @@ typedef struct robotStateBITS {
 extern volatile ROBOT_STATE_BITS robotState;
 extern double talon;
 
-
-
-
 void PWMUpdateSpeed(void);
 
 #endif /* ROBOT_H */
