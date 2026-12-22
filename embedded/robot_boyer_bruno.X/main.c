@@ -112,6 +112,7 @@ int main(void) {
             //Ocupe 20% de la bande passente de la comunication
             SendRangeIR(&robotState); 
         }
+        SendStateRobot(stateRobot);
     }
 }
 

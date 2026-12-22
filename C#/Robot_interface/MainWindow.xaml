@@ -122,8 +122,14 @@
                         <Button x:Name="led5" Background="White" Height="15" Width="15" HorizontalAlignment="Left"/>
                         <Label Content="LED 5" FontSize="9"/>
                     </StackPanel>
-
                 </Grid>
+            </GroupBox>
+
+            <GroupBox Header="State" Background="#FFDDDDDD" BorderBrush="Black" Margin="5" Grid.Column="2" Grid.Row="3" Width="160" HorizontalAlignment="Left">
+                <StackPanel Orientation="Vertical">
+                    <Label Content="Etat en cours du robot :"/>
+                    <Label x:Name="StateRobot"/>
+                </StackPanel>
             </GroupBox>
         </StackPanel>
     </Grid>

@@ -2,6 +2,7 @@
 #include "UART_Protocol.h"
 #include "CB_TX1.h"
 #include "Robot.h"
+#include "timer.h"
 
 const unsigned char SOF = 0xFE;
 
@@ -151,4 +152,17 @@ void SendRangeIR (volatile ROBOT_STATE_BITS *robotState)
     IR_Range[2] = (unsigned char)robotState->distanceTelemetreDroit;
     
     UartEncodeAndSendMessage((int)IR_Process, 3, IR_Range);
+}
+
+void SendStateRobot(unsigned char stateRobot)
+{
+    unsigned char StateRobotByte[5] = {0};
+    
+    StateRobotByte[0] = stateRobot;
+    StateRobotByte[1] = (unsigned char)(timestamp >> 24);  
+    StateRobotByte[2] = (unsigned char)(timestamp >> 16);
+    StateRobotByte[3] = (unsigned char)(timestamp >> 8);
+    StateRobotByte[4] = (unsigned char)timestamp;
+    
+    UartEncodeAndSendMessage((int)StatRobot_Process, 5, StateRobotByte);
 }

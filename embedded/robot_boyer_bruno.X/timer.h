@@ -10,7 +10,7 @@
 
 #define FCY 60000000 
 
-extern unsigned long timestamp;
+extern volatile unsigned long timestamp;
 
 void InitTimer23(void);
 void InitTimer1(void);

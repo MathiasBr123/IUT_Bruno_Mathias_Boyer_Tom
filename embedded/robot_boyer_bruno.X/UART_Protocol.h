@@ -14,6 +14,8 @@ unsigned char UartCalculateChecksum(int msgFunction, int msgPayloadLength, unsig
 void UartEncodeAndSendMessage(int msgFunction, int msgPayloadLength, unsigned char* msgPayload);
 void UartDecodeMessage(unsigned char c);
 void UartProcessDecodedMessage(int function, int payloadLength, unsigned char* payload);
+void SendRangeIR (volatile ROBOT_STATE_BITS *robotState);
+void SendStateRobot(unsigned char stateRobot);
 
 typedef enum StateReception{
     Waiting,
@@ -30,7 +32,8 @@ typedef enum StateProcesdecoded
     Text_Process = 0x0080,
     LED_Process = 0x0020,
     IR_Process = 0x0030,
-    Speed_Process = 0x0040
+    Speed_Process = 0x0040,
+    StatRobot_Process = 0x0050
 } FunctionTrame; 
 
 #endif	/* UART_PROTOCOL_H */

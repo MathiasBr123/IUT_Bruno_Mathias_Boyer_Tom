@@ -6,7 +6,7 @@
 #include "Robot.h"
 #include "ADC.h"
 
-unsigned long timestamp;
+volatile unsigned long timestamp;
 
 //Initialisation d?un timer 16 bits
 
